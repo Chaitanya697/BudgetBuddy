@@ -37,6 +37,8 @@ export const insertTransactionSchema = z.object({
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
+/** What the API returns for a user: never the password hash. */
+export type PublicUser = Pick<User, "id" | "username">;
 export type User = typeof users.$inferSelect;
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
 export type Transaction = typeof transactions.$inferSelect;

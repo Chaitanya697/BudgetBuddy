@@ -31,7 +31,7 @@ export default function Reports() {
                 <SelectItem value="lastMonth">Last Month</SelectItem>
                 <SelectItem value="last3Months">Last 3 Months</SelectItem>
                 <SelectItem value="thisYear">This Year</SelectItem>
-                <SelectItem value="custom">Custom Range</SelectItem>
+                <SelectItem value="all">All Time</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -39,9 +39,6 @@ export default function Reports() {
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           <Card className="relative overflow-hidden">
-            <div className="absolute right-0 top-0 w-24 h-24 opacity-10">
-              <img src="/attached_assets/image_1743321156541.png" alt="" className="w-full h-full" />
-            </div>
             <CardHeader>
               <CardTitle className="flex items-center">
                 <PieChart className="mr-2 h-5 w-5" /> Expense Breakdown
@@ -55,9 +52,6 @@ export default function Reports() {
           </Card>
           
           <Card className="relative overflow-hidden">
-            <div className="absolute right-0 top-0 w-24 h-24 opacity-10">
-              <img src="/attached_assets/image_1743321179705.png" alt="" className="w-full h-full" />
-            </div>
             <CardHeader>
               <CardTitle className="flex items-center">
                 <TrendingUp className="mr-2 h-5 w-5" /> Spending Trends
@@ -74,9 +68,6 @@ export default function Reports() {
         </div>
         
         <Card className="relative overflow-hidden">
-          <div className="absolute right-4 top-4 w-16 h-16 opacity-10">
-            <img src="/attached_assets/image_1743321165731.png" alt="" className="w-full h-full" />
-          </div>
           <CardHeader>
             <CardTitle className="flex items-center">
               <Banknote className="mr-2 h-5 w-5" /> Savings Potential

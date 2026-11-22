@@ -3,7 +3,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { InsertTransaction, Transaction } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 
-export type PeriodType = "thisMonth" | "lastMonth" | "last3Months" | "thisYear" | "custom";
+export type PeriodType = "thisMonth" | "lastMonth" | "last3Months" | "thisYear" | "all";
 
 export function useTransactions(period: PeriodType = "thisMonth") {
   const queryClient = useQueryClient();

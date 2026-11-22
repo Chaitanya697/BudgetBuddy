@@ -93,7 +93,7 @@ export function SidebarNavigation() {
           <div className="px-3 py-2">
             <h1 className="text-xl font-semibold text-primary flex items-center gap-2">
               <WalletCards className="h-6 w-6" />
-              <span>Budget Tracker</span>
+              <span>BudgetBuddy</span>
             </h1>
           </div>
           <Separator className="my-2" />
@@ -152,7 +152,7 @@ export function SidebarNavigation() {
       <header className="bg-white border-b border-gray-200 py-3 px-4 flex items-center justify-between md:hidden">
         <h1 className="text-xl font-semibold text-primary flex items-center gap-2">
           <WalletCards className="h-6 w-6" />
-          <span>Budget Tracker</span>
+          <span>BudgetBuddy</span>
         </h1>
         <MobileNav />
       </header>
@@ -161,7 +161,7 @@ export function SidebarNavigation() {
         <div className="p-4 border-b border-gray-200">
           <h1 className="text-xl font-semibold text-primary flex items-center gap-2">
             <WalletCards className="h-6 w-6" />
-            <span>Budget Tracker</span>
+            <span>BudgetBuddy</span>
           </h1>
         </div>
         

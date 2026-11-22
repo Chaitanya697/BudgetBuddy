@@ -126,7 +126,7 @@ export default function AuthPage() {
         <div className="w-full max-w-md space-y-6">
           <div className="space-y-2 text-center">
             <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-indigo-500 bg-clip-text text-transparent">
-              Budget Tracker
+              BudgetBuddy
             </h1>
             <p className="text-muted-foreground">
               Track your expenses and manage your finances effectively

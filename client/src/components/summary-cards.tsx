@@ -56,8 +56,8 @@ export function SummaryCards({ period }: SummaryCardsProps) {
     case "thisYear":
       periodText = "This Year";
       break;
-    case "custom":
-      periodText = "Custom Period";
+    case "all":
+      periodText = "All Time";
       break;
     default:
       periodText = "Current Period";

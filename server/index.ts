@@ -1,10 +1,8 @@
+import "dotenv/config"; // must run before the other imports read process.env
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
-import dotenv from "dotenv";
-
-// Load environment variables from .env file
-dotenv.config();
+import { runMigrations } from "./migrations";
 
 const app = express();
 app.use(express.json());
@@ -40,9 +38,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// Import migrations
-import { runMigrations } from "./migrations";
-
 (async () => {
   // Run database migrations
   await runMigrations();
@@ -53,8 +48,8 @@ import { runMigrations } from "./migrations";
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
-    res.status(status).json({ message });
-    throw err;
+    if (status >= 500) console.error(err);
+    res.status(status).json({ message: status >= 500 ? "Internal Server Error" : message });
   });
 
   // importantly only setup vite in development and after
@@ -66,15 +61,9 @@ import { runMigrations } from "./migrations";
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on port 5000
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = 5000;
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
+  // One port serves both the API and the client.
+  const port = Number(process.env.PORT) || 5000;
+  server.listen(port, "0.0.0.0", () => {
+    log(`serving on http://localhost:${port}`);
   });
 })();

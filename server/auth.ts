@@ -5,7 +5,7 @@ import session from "express-session";
 import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
-import { User as SelectUser } from "@shared/schema";
+import { User as SelectUser, PublicUser, insertUserSchema } from "@shared/schema";
 
 declare global {
   namespace Express {
@@ -28,9 +28,16 @@ async function comparePasswords(supplied: string, stored: string) {
   return timingSafeEqual(hashedBuf, suppliedBuf);
 }
 
+const toPublic = (user: SelectUser): PublicUser => ({ id: user.id, username: user.username });
+
 export function setupAuth(app: Express) {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret && process.env.NODE_ENV === "production") {
+    throw new Error("SESSION_SECRET must be set in production");
+  }
+
   const sessionSettings: session.SessionOptions = {
-    secret: process.env.SESSION_SECRET || "budget-tracker-secret",
+    secret: secret || "dev-only-secret",
     resave: false,
     saveUninitialized: false,
     store: storage.sessionStore,
@@ -38,7 +45,7 @@ export function setupAuth(app: Express) {
       maxAge: 24 * 60 * 60 * 1000, // 1 day
       httpOnly: true,
       sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production'
+      secure: "auto", // secure cookies over HTTPS (incl. behind a proxy), still works on plain-HTTP localhost
     }
   };
 
@@ -65,24 +72,27 @@ export function setupAuth(app: Express) {
   });
 
   app.post("/api/register", async (req, res, next) => {
-    const existingUser = await storage.getUserByUsername(req.body.username);
-    if (existingUser) {
-      return res.status(400).send("Username already exists");
+    const parsed = insertUserSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: parsed.error.errors[0].message });
     }
-
-    const user = await storage.createUser({
-      ...req.body,
-      password: await hashPassword(req.body.password),
-    });
-
-    req.login(user, (err) => {
-      if (err) return next(err);
-      res.status(201).json(user);
-    });
+    const { username, password } = parsed.data;
+    try {
+      if (await storage.getUserByUsername(username)) {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+      const user = await storage.createUser({ username, password: await hashPassword(password) });
+      req.login(user, (err) => {
+        if (err) return next(err);
+        res.status(201).json(toPublic(user));
+      });
+    } catch (err) {
+      next(err);
+    }
   });
 
   app.post("/api/login", passport.authenticate("local"), (req, res) => {
-    res.status(200).json(req.user);
+    res.status(200).json(toPublic(req.user!));
   });
 
   app.post("/api/logout", (req, res, next) => {
@@ -94,6 +104,6 @@ export function setupAuth(app: Express) {
 
   app.get("/api/user", (req, res) => {
     if (!req.isAuthenticated()) return res.sendStatus(401);
-    res.json(req.user);
+    res.json(toPublic(req.user));
   });
 }

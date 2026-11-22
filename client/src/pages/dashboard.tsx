@@ -28,9 +28,6 @@ export default function Dashboard() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
             <div className="flex items-center">
               <h2 className="text-2xl font-semibold text-gray-800 mb-2 md:mb-0">Dashboard Overview</h2>
-              <div className="ml-3 w-8 h-8 opacity-70 hidden md:block">
-                <img src="/attached_assets/image_1743321156541.png" alt="" className="w-full h-full" />
-              </div>
             </div>
             
             <div className="flex items-center space-x-3">
@@ -44,7 +41,7 @@ export default function Dashboard() {
                   <SelectItem value="lastMonth">Last Month</SelectItem>
                   <SelectItem value="last3Months">Last 3 Months</SelectItem>
                   <SelectItem value="thisYear">This Year</SelectItem>
-                  <SelectItem value="custom">Custom Range</SelectItem>
+                  <SelectItem value="all">All Time</SelectItem>
                 </SelectContent>
               </Select>
             </div>

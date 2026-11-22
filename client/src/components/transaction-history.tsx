@@ -119,8 +119,8 @@ export function TransactionHistory({ period }: TransactionHistoryProps) {
     case "thisYear":
       periodText = "This Year";
       break;
-    case "custom":
-      periodText = "Custom Period";
+    case "all":
+      periodText = "All Time";
       break;
     default:
       periodText = "";

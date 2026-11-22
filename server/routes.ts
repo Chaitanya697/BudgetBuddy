@@ -12,7 +12,7 @@ function filterTransactionsByPeriod(transactions: Transaction[], period: string)
   const startOfThisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   const startOfLastMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const startOfThisYear = new Date(now.getFullYear(), 0, 1);
-  const threeMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 3, 1);
+  const startOfThreeMonths = new Date(now.getFullYear(), now.getMonth() - 2, 1); // this month + the two before
   
   let startDate: Date;
   
@@ -21,20 +21,17 @@ function filterTransactionsByPeriod(transactions: Transaction[], period: string)
       startDate = startOfThisMonth;
       break;
     case 'lastMonth':
-      startDate = startOfLastMonth;
-      const endOfLastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
       return transactions.filter(t => {
         const date = new Date(t.date);
-        return date >= startDate && date <= endOfLastMonth;
+        return date >= startOfLastMonth && date < startOfThisMonth;
       });
     case 'last3Months':
-      startDate = threeMonthsAgo;
+      startDate = startOfThreeMonths;
       break;
     case 'thisYear':
       startDate = startOfThisYear;
       break;
-    case 'custom':
-      // Custom period not implemented yet, default to all transactions
+    case 'all':
       return transactions;
     default:
       startDate = startOfThisMonth; // Default to this month
@@ -177,8 +174,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(401).json({ message: "Unauthorized" });
     }
     
-    const transactions = await storage.getTransactions(req.user.id);
-    
+    const period = (req.query.period as string) || 'thisMonth';
+    const transactions = filterTransactionsByPeriod(await storage.getTransactions(req.user.id), period);
+
     // Calculate totals
     const income = transactions
       .filter(t => t.type === "income")
