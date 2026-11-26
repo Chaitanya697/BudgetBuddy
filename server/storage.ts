@@ -29,10 +29,11 @@ export class PostgresStorage implements IStorage {
   constructor() {
     const PostgresStore = connectPg(session);
     
-    // Use the environment variables provided by Replit
     const pool = new pg.Pool({
       connectionString: process.env.DATABASE_URL,
     });
+    // Serverless Postgres (e.g. Neon) closes idle connections; drop them instead of crashing.
+    pool.on("error", (err) => console.warn("idle database connection closed:", err.message));
     
     this.db = drizzle(postgres(process.env.DATABASE_URL!));
     this.sessionStore = new PostgresStore({

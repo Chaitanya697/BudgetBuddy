@@ -118,6 +118,7 @@ export default function AuthPage() {
   };
 
   const isPending = loginMutation.isPending || registerMutation.isPending;
+  const { data: demo } = useQuery<{ enabled: boolean }>({ queryKey: ["/api/demo"] });
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row">
@@ -177,6 +178,17 @@ export default function AuthPage() {
                       "Sign In"
                     )}
                   </Button>
+                  {demo?.enabled && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full"
+                      disabled={isPending}
+                      onClick={() => loginMutation.mutate({ username: "demo", password: "demo1234" })}
+                    >
+                      Try the demo account
+                    </Button>
+                  )}
                 </form>
               </Form>
             </TabsContent>

@@ -52,6 +52,18 @@ npm start
 | `npm run check` | Type-check the whole project |
 | `npm run db:push` | Sync the database schema with Drizzle Kit |
 
+## Deploy for free (Render + Neon)
+
+The repo includes a `render.yaml` blueprint. The app runs as one free Render web service, and the data lives in a free Neon Postgres database.
+
+1. Create a free database at [neon.com](https://neon.com) and copy its connection string (`postgresql://...?sslmode=require`).
+2. On [render.com](https://render.com), choose **New → Blueprint**, pick this repository, and paste the connection string as `DATABASE_URL`.
+3. Wait for the build to finish (about 3 minutes). Tables are created on first start.
+
+With `DEMO_ACCOUNT=true`, the login page shows a **Try the demo account** button that signs in as `demo` / `demo1234` with sample data. The sample data is reset on every restart.
+
+Free Render services sleep after 15 minutes without traffic, so the first visit after a quiet period takes about a minute to load.
+
 ## REST API
 
 | Method | Endpoint | Description |
